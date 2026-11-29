@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jargon Jail</title>
+  <meta name="description" content="Paste any text. Jargon gets translated to plain English. See your shame score.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span>Jargon</span> Jail</h1>
+      <p>Paste any text. Corporate jargon gets translated to plain English.</p>
+    </header>
+
+    <div id="example-bar" class="example-bar"></div>
+
+    <div class="input-area">
+      <textarea id="input" placeholder="Paste an email, Slack message, job posting, or press release...&#10;&#10;Ctrl+Enter to analyze"></textarea>
+      <div class="btn-row">
+        <button id="analyze-btn" class="btn btn-primary">Translate</button>
+        <button id="clear-btn" class="btn btn-secondary">Clear</button>
+      </div>
+    </div>
+
+    <div id="empty-state">
+      <div class="bars">||||||||</div>
+      <p>Paste text above or try an example to see jargon behind bars</p>
+    </div>
+
+    <div id="results" class="hidden">
+      <div class="shame-box">
+        <div id="shame-emoji" class="shame-emoji"></div>
+        <div id="shame-meter" class="shame-meter">
+          <div id="shame-fill" class="shame-fill"></div>
+        </div>
+        <div id="shame-label" class="shame-label"></div>
+        <div id="shame-pct" class="shame-pct"></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="highlighted">Highlighted</button>
+        <button class="tab-btn" data-tab="plain">Plain English</button>
+        <button class="tab-btn" data-tab="stats">Stats</button>
+      </div>
+
+      <div id="tab-highlighted" class="tab-panel active">
+        <div id="highlighted-text" class="text-output"></div>
+      </div>
+
+      <div id="tab-plain" class="tab-panel">
+        <div id="plain-text" class="text-output"></div>
+      </div>
+
+      <div id="tab-stats" class="tab-panel">
+        <div id="stats" class="stats"></div>
+      </div>
+    </div>
+
+    <footer>Clarity beats sophistication.</footer>
+  </div>
+
+  <script src="dictionary.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
